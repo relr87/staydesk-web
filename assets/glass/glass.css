@@ -1,0 +1,248 @@
+/* VOICE  occasion: la página de un producto para dueños de hotel, segura y cálida
+   IDEA   el vidrio del lobby de un hotel de Florida al atardecer: paneles claros sobre sol y mar
+   PICTURE el tablero de habitaciones en vivo (la app misma), grande, en el primer bloque
+   COLOUR fondo blanco; naranja de la marca #f7941d domina, mar de Florida #12a5b4 apoya, tinta azul marino #1f2b4d
+   TYPE   Geist (la de la página) para títulos y texto
+   LAYOUT laptop: texto a la izquierda, la app a la derecha; celular: título, app, botones */
+
+/* =====================================================================================================
+   StayDesk · vidrio líquido
+   Una capa encima del sistema de la página (se carga al final):
+   1. un fondo de luces de color que se mueve despacio, para que el vidrio tenga algo que difuminar;
+   2. menú, tarjetas, marcos y botones de vidrio: translúcidos, con brillo en el borde y un reflejo que
+      sigue el puntero (glass.js pone --mx / --my);
+   3. secciones del alto de su contenido, en vez de una pantalla entera cada una (quita los huecos);
+   ===================================================================================================== */
+
+:root {
+  --gl-ink: #1f2b4d;
+  --gl-orange: #f7941d;
+  --gl-fill: rgb(255 255 255 / 0.52);
+  --gl-fill-strong: rgb(255 255 255 / 0.72);
+  --gl-edge: rgb(255 255 255 / 0.85);
+  --gl-blur: blur(22px) saturate(180%);
+  --gl-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(31 43 77 / 0.05),
+    0 1px 2px rgb(31 43 77 / 0.08),
+    0 8px 20px -12px rgb(31 43 77 / 0.22);
+  --gl-r: 24px;
+  --gl-space: clamp(56px, 7vw, 104px);
+}
+
+/* ---------------------------------------------------------------- 1. el fondo de luces */
+html { background: #ffffff; }
+body { background: transparent; }
+.gl-aurora {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #ffffff;
+}
+/* manchas de luz hechas solo con degradados (sin filtro: se mueven sin trabar el celular) */
+.gl-aurora i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.gl-aurora i:nth-child(1) { width: 70vmax; height: 70vmax; left: -24vmax; top: -30vmax;
+  background: radial-gradient(closest-side, rgb(247 148 29 / 0.42), rgb(255 190 110 / 0.18) 55%, transparent);
+  animation: gl-float-a 30s ease-in-out infinite alternate; }
+.gl-aurora i:nth-child(2) { width: 64vmax; height: 64vmax; right: -26vmax; top: -12vmax;
+  background: radial-gradient(closest-side, rgb(18 165 180 / 0.34), rgb(120 210 220 / 0.14) 55%, transparent);
+  animation: gl-float-b 36s ease-in-out infinite alternate; }
+.gl-aurora i:nth-child(3) { width: 60vmax; height: 60vmax; left: 20vw; bottom: -34vmax;
+  background: radial-gradient(closest-side, rgb(60 140 230 / 0.22), transparent);
+  animation: gl-float-c 40s ease-in-out infinite alternate; }
+.gl-aurora i:nth-child(4) { display: none; }
+@keyframes gl-float-a { to { transform: translate3d(14vw, 18vh, 0); } }
+@keyframes gl-float-b { to { transform: translate3d(-16vw, 24vh, 0); } }
+@keyframes gl-float-c { to { transform: translate3d(-14vw, -20vh, 0); } }
+/* una cuadrícula muy fina encima de las luces: da textura de producto, no de póster */
+.gl-aurora::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgb(31 43 77 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(31 43 77 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* las secciones claras dejan ver el fondo */
+main > section:not(.ground-inverse), .hero { background: transparent; }
+
+/* ---------------------------------------------------------------- 2. el vidrio */
+/* la receta: relleno translúcido, difuminado del fondo, borde con luz arriba y sombra suave abajo */
+.nav,
+.hero__media,
+.frame:not(.frame--photo),
+.frame.frame--photo,
+.card,
+.faq__item,
+.tabs,
+.ly-float,
+.lang-switch,
+.btn--secondary,
+.rows,
+.tour .frame {
+  -webkit-backdrop-filter: var(--gl-blur);
+  backdrop-filter: var(--gl-blur);
+}
+
+/* el menú: una pastilla de vidrio que flota sobre la página */
+.nav {
+  inset: 10px 0 auto 0; width: min(100% - 20px, 1360px); margin-inline: auto;
+  border-radius: 20px; background: rgb(255 255 255 / 0.58);
+  border: 1px solid var(--gl-edge); box-shadow: var(--gl-shadow);
+  transition: background-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.nav.gl-scrolled { background: rgb(255 255 255 / 0.74); box-shadow: var(--gl-shadow), 0 10px 30px -12px rgb(31 43 77 / 0.25); }
+.nav > .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(14px, 2vw, 24px); }
+.nav__logo img { border-radius: 7px; box-shadow: 0 4px 12px -4px rgb(247 148 29 / 0.6); }
+.lang-switch { background: rgb(255 255 255 / 0.45); border-color: rgb(255 255 255 / 0.9); box-shadow: inset 0 1px 2px rgb(31 43 77 / 0.08); }
+.lang-switch button[aria-pressed="true"] { background: linear-gradient(180deg, #2c3a63, #1f2b4d); box-shadow: 0 4px 10px -4px rgb(31 43 77 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+
+/* tarjetas, marcos y paneles */
+.hero__media,
+.frame,
+.card,
+.faq__item,
+.rows {
+  position: relative;
+  background: var(--gl-fill);
+  border: 1px solid var(--gl-edge);
+  border-radius: var(--gl-r);
+  box-shadow: var(--gl-shadow);
+}
+.panel:not([data-fx], .panel--device),
+:root:has(meta[name="site-kind"]:is([content="tech"], [content="software"], [content="gaming"])) .panel:not([data-fx], .panel--device),
+.hero__art {
+  background:
+    radial-gradient(80% 90% at 10% 0%, rgb(255 255 255 / 0.75), transparent 70%),
+    radial-gradient(70% 80% at 100% 100%, rgb(247 148 29 / 0.16), transparent 70%),
+    radial-gradient(60% 70% at 90% 0%, rgb(122 162 255 / 0.18), transparent 70%),
+    rgb(255 255 255 / 0.35);
+}
+/* los paneles con efecto de grano color arena pasan a vidrio con luz de atardecer y mar */
+.panel[data-fx] > .fx-canvas { display: none; }
+.panel[data-fx] {
+  background:
+    radial-gradient(90% 100% at 0% 0%, rgb(255 255 255 / 0.85), transparent 65%),
+    radial-gradient(80% 90% at 100% 100%, rgb(18 165 180 / 0.22), transparent 70%),
+    radial-gradient(70% 80% at 100% 0%, rgb(247 148 29 / 0.22), transparent 70%),
+    rgb(255 255 255 / 0.4) !important;
+  --ground-bg: #f4f7fb; --fx-bg: #f4f7fb;
+}
+/* el reflejo que sigue al puntero y una línea de luz en el borde de arriba */
+.gl-shine { --mx: 50%; --my: 0%; }
+.gl-shine::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgb(255 255 255 / 0.35), transparent 45%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.35), transparent 22%);
+  mix-blend-mode: soft-light; opacity: 0; transition: opacity .35s ease;
+}
+.gl-shine:hover::after, .gl-shine.gl-lit::after { opacity: 1; }
+.card.gl-shine, .faq__item.gl-shine { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+@media (hover: hover) {
+  .card.gl-shine:hover, .faq__item.gl-shine:hover { transform: translateY(-4px); box-shadow: var(--gl-shadow), 0 14px 28px -16px rgb(31 43 77 / 0.3); }
+}
+
+/* las ventanas de la app dentro de los marcos: un poco más blancas, con sombra de objeto real */
+.ui-panel, .ui.app, .ui-win, .ui-chat, .ui-checks, .ui-voice {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 28px -16px rgb(31 43 77 / 0.3), 0 1px 3px rgb(31 43 77 / 0.08);
+}
+
+/* la notita flotante del inicio ("Habitación 214, lista para vender") */
+.ly-float {
+  background: rgb(255 255 255 / 0.7); border: 1px solid var(--gl-edge); border-radius: 16px;
+  box-shadow: var(--gl-shadow);
+}
+
+/* botones */
+.btn--primary {
+  background: linear-gradient(180deg, #ffad4d 0%, #f7941d 55%, #ec8510 100%);
+  border-color: rgb(255 255 255 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 0 rgb(0 0 0 / 0.06), 0 10px 24px -10px rgb(247 148 29 / 0.85);
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, filter .25s ease;
+}
+.btn--primary:hover { transform: translateY(-2px); filter: saturate(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 16px 34px -12px rgb(247 148 29 / 0.95); }
+.btn--primary:active { transform: translateY(0); }
+.btn--secondary { background: rgb(255 255 255 / 0.5); border-color: var(--gl-edge); box-shadow: var(--gl-shadow); }
+
+/* pestañas de "Una pantalla por equipo" */
+.tab[aria-selected="true"] { background: linear-gradient(180deg, #2c3a63, #1f2b4d); box-shadow: 0 6px 16px -8px rgb(31 43 77 / 0.7); }
+.tab:not([aria-selected="true"]) { background: rgb(255 255 255 / 0.5); border-color: var(--gl-edge); }
+
+/* títulos de un solo color, azul marino */
+.hero h1, main > section h2 { color: #1f2b4d; }
+main > section h2 .muted { color: #5d6684; }
+
+/* la imagen del inicio se inclina un poco hacia el puntero (glass.js pone --rx / --ry) */
+.hero__media { transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+
+
+/* las secciones oscuras (el video y el cierre): vidrio oscuro sobre un fondo con brillo */
+.ground-inverse {
+  background:
+    radial-gradient(60% 70% at 15% 0%, rgb(247 148 29 / 0.22), transparent 60%),
+    radial-gradient(60% 70% at 90% 100%, rgb(90 130 255 / 0.25), transparent 60%),
+    #070b16 !important;
+}
+.ground-inverse .frame, .ground-inverse .card {
+  background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 30px -18px rgb(0 0 0 / 0.7);
+}
+.ground-inverse h2 { color: #ffffff; }
+.ground-inverse h2 .muted { color: #9aa3bd; }
+footer.closing { border-radius: 32px 32px 0 0; }
+
+/* ---------------------------------------------------------------- 3. sin huecos */
+/* cada sección mide lo que su contenido, con un margen parejo arriba y abajo */
+main > :is(section, .section):not(.hero, .section--hero),
+footer.closing {
+  height: auto !important; min-height: 0 !important;
+  padding: var(--gl-space) 0 calc(var(--gl-space) + var(--bar, 0px));
+}
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container),
+footer.closing > .wrap { height: auto; }
+/* lo que antes "llenaba la pantalla" ahora tiene un alto fijo y razonable */
+main > :is(section, .section) > .wrap > .fill,
+.group > .fill { flex: none; height: clamp(300px, 40vw, 540px); }
+main > :is(section, .section) > .wrap > .grid.fill,
+.group > .grid.fill { height: auto; }
+.grid.fill > .frame--fill, .grid.fill .frame--fill { height: clamp(300px, 36vw, 500px); }
+/* el plan del piloto y la orden por voz: el marco mide lo que la lista, no media pantalla vacía */
+#pilot .frame, #next .frame { height: clamp(280px, 28vw, 380px) !important; }
+/* las secciones de dos pantallas: dos bloques seguidos, sin una pantalla vacía en medio */
+main > :is(section, .section).g2 > :is(.wrap, .container),
+main > :is(section, .section).g2m > :is(.wrap, .container),
+footer.closing.g2 > .wrap {
+  grid-template-rows: auto auto !important; row-gap: clamp(40px, 5vw, 72px) !important;
+}
+@media (max-width: 639px) {
+  main > :is(section, .section).g2:not(.g2m) > :is(.wrap, .container) > :last-child { margin-block: 0; }
+}
+/* las frases grandes ("StayDesk", "Dígalo en español") van más juntas */
+main > section.statement { padding-block: clamp(48px, 6vw, 88px); }
+/* el inicio: alto de pantalla en computadora, pero nunca más de 860 */
+@media (min-width: 1024px) {
+  .hero { height: min(100svh, 860px) !important; }
+}
+/* el menú flota 10px más abajo: el contenido empieza un poco después */
+.hero { padding-top: calc(var(--nav) + 10px + var(--hgap, 48px)) !important; }
+[id] { scroll-margin-top: calc(var(--nav) + 24px); }
+
+
+/* ---------------------------------------------------------------- celular */
+@media (max-width: 639px) {
+  :root { --gl-r: 20px; --gl-space: 56px; }
+  .nav { inset: 8px 0 auto 0; width: calc(100% - 16px); border-radius: 18px; }
+  .hero__media { transform: none; }
+}
+
+/* ---------------------------------------------------------------- respeto: menos movimiento y sin vidrio */
+@media (prefers-reduced-motion: reduce) {
+  .gl-aurora i { animation: none !important; }
+  .hero__media { transform: none !important; }
+}
+html[data-motion="off"] .gl-aurora i { animation: none !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav, .hero__media, .frame, .card, .faq__item, .rows, .ly-float { background: var(--gl-fill-strong); }
+}
+
+/* el precio en una sola línea ("$6 por habitación al mes") */
+.rows__value { white-space: nowrap; }
