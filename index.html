@@ -40,6 +40,21 @@
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.045em;
 }
+
+/* menú de arriba: las palabras van centradas en el espacio libre entre el logo y los botones,
+   para que EN/ES y "Empezar el piloto gratis" nunca las tapen (pasaba en laptops de 1024 a 1300 px) */
+@media (min-width: 1024px) {
+  .nav--centre .nav__bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .nav--centre .nav__links { flex: 1; justify-content: center; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav--centre .nav__bar { gap: var(--s-3); }
+  .nav__link { padding: 0 6px; }
+  .nav__link::before, .nav__link[aria-current="page"]::after { left: 6px; right: 6px; }
+  .nav__actions { gap: var(--s-3); }
+  .nav__actions .lang-switch button { padding: 0 10px; min-width: 36px; }
+  .nav__actions .btn { padding-inline: var(--s-4); }
+}
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -138,25 +153,25 @@
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-es="Ir al contenido">Skip to content</a>
     <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="24" height="24">StayDesk</a>
-    <nav class="nav__links" aria-label="Main">
+    <nav class="nav__links" aria-label="Main" data-es-attr='{"aria-label": "Principal"}'>
       <div class="nav__item"><a class="nav__link" href="#board" data-es="Producto">Product</a></div>
       <div class="nav__item"><a class="nav__link" href="#teams" data-es="Equipos">Teams</a></div>
       <div class="nav__item"><a class="nav__link" href="#demo" data-es="Demo">Demo</a></div>
       <div class="nav__item"><a class="nav__link" href="#pilot" data-es="Precio">Pricing</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq" data-es="Preguntas">Questions</a></div>
     </nav>
-    <div class="lang-switch lang-switch--bar" role="group" aria-label="Language">
+    <div class="lang-switch lang-switch--bar" role="group" aria-label="Language" data-es-attr='{"aria-label": "Idioma"}'>
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
     <div class="nav__actions">
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang-switch" role="group" aria-label="Language" data-es-attr='{"aria-label": "Idioma"}'>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
       <a class="btn btn--primary" href="#pilot" data-es="Empezar el piloto gratis">Start a free pilot</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-es-attr='{"aria-label": "Menú"}'>
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -176,7 +191,7 @@
       </div>
       <div class="hero__media span-6 start-7" data-visual>
         <div class="frame__fx" data-fx="grain-gradient" data-fx-seed="214" aria-hidden="true"></div>
-        <img class="hero__screen" src="img/dash.jpg" alt="StayDesk dashboard: 66 rooms to clean, 35 in house, 24 arrivals and 70 rooms ready" width="1440" height="810" fetchpriority="high" data-source="client" data-subject="StayDesk dashboard">
+        <img class="hero__screen" src="img/dash.jpg" alt="StayDesk dashboard: 66 rooms to clean, 35 in house, 24 arrivals and 70 rooms ready" data-es-attr='{"alt": "Tablero de StayDesk: 66 habitaciones por limpiar, 35 hospedados, 24 llegadas y 70 habitaciones listas"}' width="1440" height="810" fetchpriority="high" data-source="client" data-subject="StayDesk dashboard">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live" data-es="Recepción">Front desk</span><span>9:57 AM</span></div>
           <div class="ly-float__title" data-es="Habitación 214, lista para vender">Room 214, ready to sell</div>
@@ -194,37 +209,37 @@
           <a class="link" href="#teams" data-es="Ver cada equipo">See each team’s screen</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="StayDesk room board beside a housekeeping chat about room 214" data-ui-pause-host>
+      <div class="ui app fill" role="img" aria-label="StayDesk room board beside a housekeeping chat about room 214" data-es-attr='{"aria-label": "Tablero de habitaciones de StayDesk junto a un chat de housekeeping sobre la habitación 214"}' data-ui-pause-host>
         <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Dirty" data-work="Cleaning" data-done="Ready">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Dirty" data-work="Cleaning" data-done="Ready" data-es-attr='{"data-open": "Sucia", "data-work": "Limpiando", "data-done": "Lista"}'>
             <div class="ui-win__bar">
               <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb"><img class="ui-brand-logo" src="img/logo.png" alt="">Rooms <i>/</i> <b>Floor 2</b></span>
+              <span class="ui-win__crumb"><img class="ui-brand-logo" src="img/logo.png" alt=""><span data-es="Habitaciones">Rooms</span> <i>/</i> <b data-es="Piso 2">Floor 2</b></span>
               <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Find</span><span class="ui-kbd">/</span></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph" data-es="Buscar">Find</span><span class="ui-kbd">/</span></span>
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Rooms<em>173</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Arrivals<em>24</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Inspect<em>18</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Ready</span>
-                <span class="ui-win__label">Teams</span>
+                <span class="ui-win__nav is-on" data-es="Habitaciones"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Rooms<em>173</em></span>
+                <span class="ui-win__nav" data-es="Llegadas"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Arrivals<em>24</em></span>
+                <span class="ui-win__nav" data-es="Revisar"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Inspect<em>18</em></span>
+                <span class="ui-win__nav" data-es="Listas"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Ready</span>
+                <span class="ui-win__label" data-es="Equipos">Teams</span>
                 <span class="ui-win__nav"><span class="ui-win__hash">#</span>Housekeeping</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Engineering</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span><span data-es="Ingeniería">Engineering</span></span>
               </nav>
               <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Housekeeper</span><span>Room</span><span>Status</span><span>Since</span></div>
+                <div class="ui-win__cols" aria-hidden="true"><span data-es="Camarera">Housekeeper</span><span data-es="Habitación">Room</span><span data-es="Estado">Status</span><span data-es="Desde">Since</span></div>
                 <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NO</span><span class="ui-win__who">Nora Ortiz</span><span class="ui-win__sub">214 · King, checkout</span><span class="ui-win__st" data-st>Dirty</span><span class="ui-win__age">2m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">RV</span><span class="ui-win__who">Rita Vega</span><span class="ui-win__sub">203 · Two queens, checkout</span><span class="ui-win__st" data-st>Dirty</span><span class="ui-win__age">6m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NM</span><span class="ui-win__who">Nina Mora</span><span class="ui-win__sub">205 · King, stayover</span><span class="ui-win__st" data-st>Dirty</span><span class="ui-win__age">11m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TC</span><span class="ui-win__who">Tania Cruz</span><span class="ui-win__sub">208 · Two queens, checkout</span><span class="ui-win__st is-you" data-st>Inspect</span><span class="ui-win__age">18m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">DJ</span><span class="ui-win__who">Diana Jiménez</span><span class="ui-win__sub">200 · King, arrives 6:45 PM</span><span class="ui-win__st is-done" data-st>Ready</span><span class="ui-win__age">24m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WR</span><span class="ui-win__who">Wendy Ruiz</span><span class="ui-win__sub">206 · King, arrives 9:45 PM</span><span class="ui-win__st is-done" data-st>Ready</span><span class="ui-win__age">31m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MR</span><span class="ui-win__who">Marta Reyes</span><span class="ui-win__sub">207 · Two queens, vacant</span><span class="ui-win__st is-done" data-st>Ready</span><span class="ui-win__age">38m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NO</span><span class="ui-win__who">Nora Ortiz</span><span class="ui-win__sub">209 · King, checkout</span><span class="ui-win__st is-done" data-st>Ready</span><span class="ui-win__age">44m</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RV</span><span class="ui-win__who">Rita Vega</span><span class="ui-win__sub">212 · Suite, stayover</span><span class="ui-win__st is-done" data-st>Ready</span><span class="ui-win__age">52m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NO</span><span class="ui-win__who">Nora Ortiz</span><span class="ui-win__sub" data-es="214 · King, salida">214 · King, checkout</span><span class="ui-win__st" data-st data-es="Sucia">Dirty</span><span class="ui-win__age">2m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">RV</span><span class="ui-win__who">Rita Vega</span><span class="ui-win__sub" data-es="203 · Dos queen, salida">203 · Two queens, checkout</span><span class="ui-win__st" data-st data-es="Sucia">Dirty</span><span class="ui-win__age">6m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NM</span><span class="ui-win__who">Nina Mora</span><span class="ui-win__sub" data-es="205 · King, se queda">205 · King, stayover</span><span class="ui-win__st" data-st data-es="Sucia">Dirty</span><span class="ui-win__age">11m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TC</span><span class="ui-win__who">Tania Cruz</span><span class="ui-win__sub" data-es="208 · Dos queen, salida">208 · Two queens, checkout</span><span class="ui-win__st is-you" data-st data-es="Revisar">Inspect</span><span class="ui-win__age">18m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">DJ</span><span class="ui-win__who">Diana Jiménez</span><span class="ui-win__sub" data-es="200 · King, llega 6:45 PM">200 · King, arrives 6:45 PM</span><span class="ui-win__st is-done" data-st data-es="Lista">Ready</span><span class="ui-win__age">24m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WR</span><span class="ui-win__who">Wendy Ruiz</span><span class="ui-win__sub" data-es="206 · King, llega 9:45 PM">206 · King, arrives 9:45 PM</span><span class="ui-win__st is-done" data-st data-es="Lista">Ready</span><span class="ui-win__age">31m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MR</span><span class="ui-win__who">Marta Reyes</span><span class="ui-win__sub" data-es="207 · Dos queen, libre">207 · Two queens, vacant</span><span class="ui-win__st is-done" data-st data-es="Lista">Ready</span><span class="ui-win__age">38m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">NO</span><span class="ui-win__who">Nora Ortiz</span><span class="ui-win__sub" data-es="209 · King, salida">209 · King, checkout</span><span class="ui-win__st is-done" data-st data-es="Lista">Ready</span><span class="ui-win__age">44m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RV</span><span class="ui-win__who">Rita Vega</span><span class="ui-win__sub" data-es="212 · Suite, se queda">212 · Suite, stayover</span><span class="ui-win__st is-done" data-st data-es="Lista">Ready</span><span class="ui-win__age">52m</span></li>
                 </ul>
               </div>
             </div>
@@ -234,24 +249,24 @@
           <div class="ui ui-panel ui-chat" data-ui="chat">
             <div class="ui-head">
               <span class="ui-agent" aria-hidden="true"></span>
-              <div class="ui-title">Room 214 · Housekeeping</div>
-              <span class="ui-chat__online">On shift</span>
+              <div class="ui-title" data-es="Habitación 214 · Housekeeping">Room 214 · Housekeeping</div>
+              <span class="ui-chat__online" data-es="En turno">On shift</span>
               <span class="ui-spacer"></span>
             </div>
             <div class="ui-chat__body">
-              <div class="ui-chat__day">Today, 9:41 AM</div>
+              <div class="ui-chat__day" data-es="Hoy, 9:41 AM">Today, 9:41 AM</div>
               <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">La 214 tiene la ducha goteando.</span></div>
               <div class="ui-msg ui-msg--bot" data-chat-a>
                 <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
                 <span class="ui-msg__col">
                   <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-chat__answer">Repair order sent to engineering: <b>Room 214, shower leaking</b>. Nora keeps cleaning; the room waits for the repair before inspection.</span>
-                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Order 4211 · Engineering</span></span>
+                  <span class="ui-chat__answer" data-es-html="Orden de reparación enviada a ingeniería: &lt;b&gt;Habitación 214, ducha goteando&lt;/b&gt;. Nora sigue limpiando; la habitación espera la reparación antes de la inspección.">Repair order sent to engineering: <b>Room 214, shower leaking</b>. Nora keeps cleaning; the room waits for the repair before inspection.</span>
+                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span data-es="Orden 4211 · Ingeniería">Order 4211 · Engineering</span></span></span>
                 </span>
               </div>
               <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Gracias. Sigo con la 203.</span></div>
             </div>
-            <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="ui-chat__input"><span class="ui-chat__ph" data-es="Escribe un mensaje">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </div>
       </div>
@@ -267,7 +282,7 @@
           <p data-es="StayDesk puede funcionar al lado de su sistema de reservas mientras el equipo se acostumbra.">StayDesk can run beside your reservation system while the team gets used to it.</p>
         </div>
         <div class="card card--open span-6 start-7"><div class="panel">
-          <div class="dg" data-diagram><script type="application/json">{"layout":"fanin","alt":"The reservation screen, the group chat, the printed room list, the repair notebook and the phone all feed one StayDesk room board.","sources":[{"label":"Reservations","icon":"ui:calendar","sub":"Desk only"},{"label":"Group chat","icon":"ui:message-circle","sub":"Who has 214?"},{"label":"Room list","icon":"ui:clipboard-list","sub":"Old by 6:30"},{"label":"Repair book","icon":"ui:wrench","sub":"A/C 420"},{"label":"Phone","icon":"ui:phone","sub":"3 on hold"}],"target":{"label":"StayDesk","icon":"ui:bell"},"then":{"label":"Room board","icon":"ui:layout-grid","meta":"live"}}</script></div></div>
+          <div class="dg" data-diagram><script type="application/json" data-es-json="{&quot;layout&quot;: &quot;fanin&quot;, &quot;alt&quot;: &quot;La pantalla de reservas, el chat del grupo, la lista impresa de habitaciones, la libreta de reparaciones y el teléfono alimentan un solo tablero de habitaciones de StayDesk.&quot;, &quot;sources&quot;: [{&quot;label&quot;: &quot;Reservas&quot;, &quot;icon&quot;: &quot;ui:calendar&quot;, &quot;sub&quot;: &quot;Solo en recepción&quot;}, {&quot;label&quot;: &quot;Chat del grupo&quot;, &quot;icon&quot;: &quot;ui:message-circle&quot;, &quot;sub&quot;: &quot;¿Quién tiene la 214?&quot;}, {&quot;label&quot;: &quot;Lista de habitaciones&quot;, &quot;icon&quot;: &quot;ui:clipboard-list&quot;, &quot;sub&quot;: &quot;Vieja a las 6:30&quot;}, {&quot;label&quot;: &quot;Libreta de reparaciones&quot;, &quot;icon&quot;: &quot;ui:wrench&quot;, &quot;sub&quot;: &quot;A/C 420&quot;}, {&quot;label&quot;: &quot;Teléfono&quot;, &quot;icon&quot;: &quot;ui:phone&quot;, &quot;sub&quot;: &quot;3 en espera&quot;}], &quot;target&quot;: {&quot;label&quot;: &quot;StayDesk&quot;, &quot;icon&quot;: &quot;ui:bell&quot;}, &quot;then&quot;: {&quot;label&quot;: &quot;Tablero de habitaciones&quot;, &quot;icon&quot;: &quot;ui:layout-grid&quot;, &quot;meta&quot;: &quot;en vivo&quot;}}">{"layout":"fanin","alt":"The reservation screen, the group chat, the printed room list, the repair notebook and the phone all feed one StayDesk room board.","sources":[{"label":"Reservations","icon":"ui:calendar","sub":"Desk only"},{"label":"Group chat","icon":"ui:message-circle","sub":"Who has 214?"},{"label":"Room list","icon":"ui:clipboard-list","sub":"Old by 6:30"},{"label":"Repair book","icon":"ui:wrench","sub":"A/C 420"},{"label":"Phone","icon":"ui:phone","sub":"3 on hold"}],"target":{"label":"StayDesk","icon":"ui:bell"},"then":{"label":"Room board","icon":"ui:layout-grid","meta":"live"}}</script></div></div>
         </div>
       </div>
     </div>
@@ -285,7 +300,7 @@
       <div class="grid">
         <div class="span-5">
           <div class="section-head"><h2 id="teams-h" data-es="Una pantalla de la app por equipo.">One app screen for each team.</h2></div>
-          <div class="tabs" role="tablist" aria-label="Teams">
+          <div class="tabs" role="tablist" aria-label="Teams" data-es-attr='{"aria-label": "Equipos"}'>
             <button class="tab" role="tab" id="t-1" aria-selected="true" aria-controls="tab-1 screen-1" data-es="Ver el tablero">See the board</button>
             <button class="tab" role="tab" id="t-2" aria-selected="false" aria-controls="tab-2 screen-2" tabindex="-1" data-es="Buscar una habitación">Find a room</button>
             <button class="tab" role="tab" id="t-3" aria-selected="false" aria-controls="tab-3 screen-3" tabindex="-1" data-es="Asignar la limpieza">Assign cleaning</button>
@@ -302,12 +317,12 @@
         </div>
         <div class="frame frame--split frame--lit span-6 start-7">
           <div class="stage stage--fade-br">
-            <img class="tour__screen" id="screen-1" src="img/dash.jpg" alt="StayDesk dashboard for managers" width="1440" height="810" loading="lazy" data-source="client">
-            <img class="tour__screen" id="screen-2" src="img/rooms.jpg" alt="StayDesk rooms by floor with status chips" width="1440" height="810" loading="lazy" data-source="client" hidden>
-            <img class="tour__screen" id="screen-3" src="img/housekeeping.jpg" alt="StayDesk cleaning assignments with floors and housekeepers" width="1440" height="810" loading="lazy" data-source="client" hidden>
-            <img class="tour__screen" id="screen-4" src="img/engineering.jpg" alt="StayDesk engineering work orders" width="1440" height="810" loading="lazy" data-source="client" hidden>
-            <img class="tour__screen" id="screen-5" src="img/chat.jpg" alt="StayDesk guest chat with quick replies" width="1440" height="810" loading="lazy" data-source="client" hidden>
-            <img class="tour__screen" id="screen-6" src="img/cash.jpg" alt="StayDesk cash shifts by cashier and drawer" width="1440" height="810" loading="lazy" data-source="client" hidden>
+            <img class="tour__screen" id="screen-1" src="img/dash.jpg" alt="StayDesk dashboard for managers" data-es-attr='{"alt": "Tablero de StayDesk para gerencia"}' width="1440" height="810" loading="lazy" data-source="client">
+            <img class="tour__screen" id="screen-2" src="img/rooms.jpg" alt="StayDesk rooms by floor with status chips" data-es-attr='{"alt": "Habitaciones de StayDesk por piso, con su estado"}' width="1440" height="810" loading="lazy" data-source="client" hidden>
+            <img class="tour__screen" id="screen-3" src="img/housekeeping.jpg" alt="StayDesk cleaning assignments with floors and housekeepers" data-es-attr='{"alt": "Asignación de limpieza de StayDesk por piso y camarera"}' width="1440" height="810" loading="lazy" data-source="client" hidden>
+            <img class="tour__screen" id="screen-4" src="img/engineering.jpg" alt="StayDesk engineering work orders" data-es-attr='{"alt": "Órdenes de trabajo de ingeniería en StayDesk"}' width="1440" height="810" loading="lazy" data-source="client" hidden>
+            <img class="tour__screen" id="screen-5" src="img/chat.jpg" alt="StayDesk guest chat with quick replies" data-es-attr='{"alt": "Chat de StayDesk con huéspedes y respuestas rápidas"}' width="1440" height="810" loading="lazy" data-source="client" hidden>
+            <img class="tour__screen" id="screen-6" src="img/cash.jpg" alt="StayDesk cash shifts by cashier and drawer" data-es-attr='{"alt": "Turnos de caja de StayDesk por cajero y gaveta"}' width="1440" height="810" loading="lazy" data-source="client" hidden>
           </div>
         </div>
       </div>
@@ -327,7 +342,7 @@
             <div class="panel" data-fx="grain-gradient" data-fx-seed="31" data-fx-params='{"drift":0}'>
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:24px" data-ui-loop>
                 <div class="ui ui-panel ui-chat" data-ui="chat">
-                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Guest chat · Room 118</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title" data-es="Chat de huésped · Habitación 118">Guest chat · Room 118</div><span class="ui-chat__online" data-es="En línea">Online</span><span class="ui-spacer"></span></div>
                   <div class="ui-chat__body">
                     <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">¿Me pueden traer dos toallas más?</span></div>
                     <div class="ui-msg ui-msg--bot" data-chat-a>
@@ -338,7 +353,7 @@
                       </span>
                     </div>
                   </div>
-                  <div class="ui-chat__input"><span class="ui-chat__ph">Quick reply</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph" data-es="Respuesta rápida">Quick reply</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
                 </div>
               </div></div>
             </div>
@@ -350,9 +365,9 @@
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
                 <div class="ui ui-notify" data-ui="notify">
                   <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Back online<time>now</time></span><span class="ui-note__body">3 changes synced from this phone</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Saved on this device<time>4m</time></span><span class="ui-note__body">Room 312 marked clean, no connection</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Saved on this device<time>9m</time></span><span class="ui-note__body">Room 310 marked clean, no connection</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title" data-es="De nuevo en línea">Back online<time data-es="ahora">now</time></span><span class="ui-note__body" data-es="3 cambios sincronizados desde este teléfono">3 changes synced from this phone</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title" data-es="Guardado en este equipo">Saved on this device<time>4m</time></span><span class="ui-note__body" data-es="Habitación 312 marcada limpia, sin conexión">Room 312 marked clean, no connection</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title" data-es="Guardado en este equipo">Saved on this device<time>9m</time></span><span class="ui-note__body" data-es="Habitación 310 marcada limpia, sin conexión">Room 310 marked clean, no connection</span></span></li>
                   </ul>
                 </div>
               </div></div>
@@ -369,14 +384,14 @@
               <div class="ui ui-panel ui-toggles" data-ui="toggles">
                 <div class="ui-head">
                   <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">Alcohol sale · Front desk</div>
+                  <div class="ui-title" data-es="Alcohol · Recepción">Alcohol sale · Front desk</div>
                   <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-tg-count>Needs a PIN</div>
+                  <div class="ui-meta" data-tg-count data-es="Pide un PIN">Needs a PIN</div>
                 </div>
                 <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Cashier is under 21</span><span class="ui-tg__sub">Sale held for approval</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Cashier is under 21" tabindex="-1"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Approved by a coworker 21+</span><span class="ui-tg__sub">PIN entered at 8:14 PM</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Approved by a coworker 21 or older" tabindex="-1"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Saved to the log</span><span class="ui-tg__sub">Who sold, who approved, when</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Saved to the log" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label" data-es="Cajero menor de 21">Cashier is under 21</span><span class="ui-tg__sub" data-es="Venta en espera de aprobación">Sale held for approval</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Cashier is under 21" data-es-attr='{"aria-label": "Cajero menor de 21"}' tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label" data-es="Aprobada por un compañero de 21+">Approved by a coworker 21+</span><span class="ui-tg__sub" data-es="PIN ingresado a las 8:14 PM">PIN entered at 8:14 PM</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Approved by a coworker 21 or older" data-es-attr='{"aria-label": "Aprobada por un compañero de 21 o más"}' tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label" data-es="Guardada en el registro">Saved to the log</span><span class="ui-tg__sub" data-es="Quién vendió, quién aprobó, cuándo">Who sold, who approved, when</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Saved to the log" data-es-attr='{"aria-label": "Guardada en el registro"}' tabindex="-1"><i></i></button></li>
                 </ul>
               </div>
             </div></div>
@@ -388,13 +403,13 @@
           <div class="panel" data-fx="grain-gradient" data-fx-seed="34" data-fx-params='{"drift":0}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
               <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Storm day sheet</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 4</div></div>
+                <div class="ui-checks__head"><div class="ui-title" data-es="Hoja para día de tormenta">Storm day sheet</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count data-es="2 de 4">2 of 4</div></div>
                 <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
                 <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Print the room list and in-house guests</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Print staff on shift and phone tree</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Mark ground-floor rooms out of service</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Charge every phone and tablet</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Imprimir habitaciones y huéspedes hospedados">Print the room list and in-house guests</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Imprimir personal en turno y lista de llamadas">Print staff on shift and phone tree</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Sacar de servicio las habitaciones de planta baja">Mark ground-floor rooms out of service</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Cargar todos los teléfonos y tabletas">Charge every phone and tablet</span></li>
                 </ul>
               </div>
             </div></div>
@@ -415,7 +430,7 @@
     <div class="wrap">
       <div class="section-head"><h2 id="demo-h" data-es="StayDesk en menos de 2 minutos.">StayDesk in under 2 minutes. <span class="muted" data-es="De la mañana caótica a una sola app.">From the morning rush to one app.</span></h2></div>
       <figure class="frame frame--photo fit-screen" style="--ratio: 56.25%">
-        <video class="frame__img" controls playsinline preload="none" poster="media/staydesk-poster.jpg" aria-label="StayDesk in under 2 minutes">
+        <video class="frame__img" controls playsinline preload="none" poster="media/staydesk-poster.jpg" aria-label="StayDesk in under 2 minutes" data-es-attr='{"aria-label": "StayDesk en menos de 2 minutos"}'>
           <source src="media/staydesk.mp4" type="video/mp4">
         </video>
       </figure>
@@ -440,14 +455,14 @@
         <div class="frame frame--lit span-6 start-7">
           <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:48px;--ay-sm:24px">
             <div class="ui ui-panel ui-checks" data-ui="checklist">
-              <div class="ui-checks__head"><div class="ui-title">Pilot plan · 30 days</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+              <div class="ui-checks__head"><div class="ui-title" data-es="Plan del piloto · 30 días">Pilot plan · 30 days</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count data-es="2 de 5">2 of 5</div></div>
               <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
               <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Load rooms, floors and bed types</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Add staff and their PINs</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Train each team on site</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Measure room turn times</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Decide together at day 30</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Cargar habitaciones, pisos y tipos de cama">Load rooms, floors and bed types</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Agregar al personal y sus PIN">Add staff and their PINs</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Capacitar a cada equipo en el hotel">Train each team on site</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Medir cuánto tarda cada habitación en quedar lista">Measure room turn times</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-es="Decidir juntos el día 30">Decide together at day 30</span></li>
               </ul>
             </div>
           </div></div>
@@ -467,10 +482,10 @@
         <div class="frame frame--lit span-6 start-7">
             <div class="stage"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px">
               <div class="ui ui-panel ui-voice" data-ui="voice">
-                <div class="ui-voice__top"><span class="ui-chip ui-chip--ink">Voice order</span><span class="ui-spacer"></span><span class="ui-voice__time" data-voice-time>00:04</span></div>
+                <div class="ui-voice__top"><span class="ui-chip ui-chip--ink" data-es="Orden por voz">Voice order</span><span class="ui-spacer"></span><span class="ui-voice__time" data-voice-time>00:04</span></div>
                 <div class="ui-voice__orb" data-voice-orb></div>
-                <div class="ui-voice__who"><span class="ui-voice__name">Nora Ortiz</span><span class="ui-voice__with">housekeeping, room 214</span></div>
-                <div class="ui-voice__cap" data-voice-cap>“La 214 tiene la ducha goteando.” Sent to engineering: Room 214, shower leaking.</div>
+                <div class="ui-voice__who"><span class="ui-voice__name">Nora Ortiz</span><span class="ui-voice__with" data-es="housekeeping, habitación 214">housekeeping, room 214</span></div>
+                <div class="ui-voice__cap" data-voice-cap data-es="“La 214 tiene la ducha goteando.” Enviada a ingeniería en inglés: Room 214, shower leaking.">“La 214 tiene la ducha goteando.” Sent to engineering: Room 214, shower leaking.</div>
                 <div class="ui-voice__bar">
                   <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
                   <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i></span>
@@ -490,7 +505,7 @@
           <div class="section-head"><h2 id="faq-h" data-es="Preguntas">Questions</h2></div>
           <p class="muted" data-es="Lo que preguntan los hoteles antes del piloto.">What hotels ask before the pilot.</p>
           <a class="link" href="mailto:info@staydeskhotel.com" data-es="Escribir al fundador">Email the founder</a>
-          <div class="frame frame--photo faq__shot"><img class="frame__img" src="img/chat.jpg" alt="StayDesk guest chat with quick replies in English and Spanish" width="1440" height="810" loading="lazy" data-source="client" style="object-position: 0% 0%"></div>
+          <div class="frame frame--photo faq__shot"><img class="frame__img" src="img/chat.jpg" alt="StayDesk guest chat with quick replies in English and Spanish" data-es-attr='{"alt": "Chat de StayDesk con huéspedes y respuestas rápidas en inglés y español"}' width="1440" height="810" loading="lazy" data-source="client" style="object-position: 0% 0%"></div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3 data-es="¿Tengo que cambiar mi sistema de reservas?">Do I need to replace my hotel’s reservation system?</h3><p data-es="No. StayDesk tiene sus propias reservas y tablero, y también puede funcionar al lado del sistema que ya usa.">No. StayDesk has its own reservations and room board, and it can also run beside the system you already use.</p></div>
@@ -520,17 +535,17 @@
         <div class="span-2 footer__col"><h3 data-es="Producto">Product</h3><ul><li><a href="#board" data-es="Tablero">Room board</a></li><li><a href="#florida" data-es="Florida">Florida</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-es="Equipos">Teams</h3><ul><li><a href="#teams" data-es="Pantallas">Screens</a></li><li><a href="#next" data-es="En desarrollo">In development</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-es="Precio">Pricing</h3><ul><li><a href="#pilot" data-es="Piloto">Pilot</a></li><li><a href="#faq" data-es="Preguntas">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-es="Contacto">Contact</h3><ul><li><a href="mailto:info@staydeskhotel.com" data-es="Correo">Email</a></li><li><a href="https://staydesk-hotel.netlify.app" data-es="Demo en vivo">Live demo</a></li><li><a href="delete-account.html" data-es="Borrar cuenta">Delete account</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-es="Contacto">Contact</h3><ul><li><a href="mailto:info@staydeskhotel.com" data-es="Correo">Email</a></li><li><a href="#demo" data-es="Ver la demo">Watch the demo</a></li><li><a href="https://app.staydeskhotel.com" data-es="Entrar a la app (personal)">Staff sign-in</a></li><li><a href="delete-account.html" data-es="Borrar cuenta">Delete account</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 StayDesk &nbsp; <a href="privacy.html" data-es="Privacidad">Privacy</a></span>
+        <span>&copy; 2026 StayDesk &nbsp; <a href="privacy.html#en" data-es="Privacidad" data-es-attr='{"href": "privacy.html#es"}'>Privacy</a></span>
         <div class="socials"></div>
       </div>
     </div>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Quick actions">
+<nav class="actionbar" aria-label="Quick actions" data-es-attr='{"aria-label": "Acciones rápidas"}'>
   <a class="btn btn--primary" href="#pilot" data-es="Empezar el piloto gratis">Start a free pilot</a>
 </nav>
 
@@ -541,25 +556,55 @@
 <script>
 /* EN / ES: every element with data-es swaps its text; the choice is kept per visitor */
 (function () {
+  var ES_TITLE = 'StayDesk: app de operaciones para hoteles de Florida';
+  var ES_DESC = 'StayDesk pone recepción, housekeeping, ingeniería y el chat con huéspedes en un solo tablero de habitaciones en vivo, en inglés y en español. Piloto gratis de un mes.';
+  var desc = document.querySelector('meta[name="description"]');
+  var EN_TITLE = document.title, EN_DESC = desc ? desc.content : '';
   var els = [].slice.call(document.querySelectorAll('[data-es]'));
+  var htmls = [].slice.call(document.querySelectorAll('[data-es-html]'));
+  var attrs = [].slice.call(document.querySelectorAll('[data-es-attr]'));
+  var jsons = [].slice.call(document.querySelectorAll('[data-es-json]'));
   function txt(el) { for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return n; return null; }
-  els.forEach(function (el) {
-    var t = txt(el);
-    el._en = t ? t.nodeValue : el.textContent;
+  els.forEach(function (el) { var t = txt(el); el._en = t ? t.nodeValue : el.textContent; });
+  htmls.forEach(function (el) { el._en = el.innerHTML; });
+  attrs.forEach(function (el) {
+    el._map = JSON.parse(el.getAttribute('data-es-attr')); el._en = {};
+    Object.keys(el._map).forEach(function (k) { el._en[k] = el.getAttribute(k); });
   });
+  jsons.forEach(function (el) { el._en = el.textContent; });
+  var current = 'en';
   function set(lang) {
+    var es = lang === 'es';
+    current = lang;
     document.documentElement.lang = lang;
+    document.title = es ? ES_TITLE : EN_TITLE;
+    if (desc) desc.content = es ? ES_DESC : EN_DESC;
     els.forEach(function (el) {
-      var v = lang === 'es' ? el.getAttribute('data-es') : el._en;
+      var v = es ? el.getAttribute('data-es') : el._en;
       var t = txt(el);
       if (t) t.nodeValue = v; else el.textContent = v;
     });
+    htmls.forEach(function (el) { el.innerHTML = es ? el.getAttribute('data-es-html') : el._en; });
+    attrs.forEach(function (el) { Object.keys(el._map).forEach(function (k) { el.setAttribute(k, es ? el._map[k] : el._en[k]); }); });
+    jsons.forEach(function (el) { el.textContent = es ? el.getAttribute('data-es-json') : el._en; });
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('sd-lang', lang); } catch (e) {}
   }
-  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang); }); });
+  // the moving examples (room board, checklists, chats) remember their words when they start, so a click
+  // on EN / ES saves the choice and opens the page again in that language, at the same scroll position
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.dataset.lang;
+      if (lang === current) return;
+      set(lang);
+      try { sessionStorage.setItem('sd-scroll', String(window.scrollY)); } catch (e) {}
+      location.reload();
+    });
+  });
   var saved = null; try { saved = localStorage.getItem('sd-lang'); } catch (e) {}
   if (saved === 'es') set('es');
+  var y = null; try { y = sessionStorage.getItem('sd-scroll'); sessionStorage.removeItem('sd-scroll'); } catch (e) {}
+  if (y !== null) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
 })();
 </script>
 </body>
