@@ -173,6 +173,13 @@
   .demo-try { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
   .demo-try p { max-width: 62ch; margin: 0; }
   .btn[hidden], li[hidden] { display: none !important; }
+  /* fundador */
+  .founder__photo img { width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-lg, 24px); box-shadow: 0 24px 48px -24px rgba(31, 43, 77, .45); }
+  .founder__text h2 { max-width: 20ch; }
+  .founder__sign { display: grid; gap: 2px; padding-left: var(--s-4); border-left: 3px solid var(--p-accent); }
+  .founder__sign span { color: var(--muted); font-size: var(--t-small); }
+  #founder .grid { align-items: center; }
+  @media (max-width: 1023px) { .founder__photo img { max-width: 220px; } .founder__text { margin-top: var(--s-5); } }
   @media (max-width: 1023px) { .role__stage { margin-top: var(--s-6); } .duo { margin-top: var(--s-6); } }
   @media (max-width: 639px) { .phone--lg { width: min(260px, 70vw); } .duo { gap: var(--s-4); } }
   /* celular: cada sección mide lo que su contenido, no una pantalla entera (quitaba huecos en blanco grandes),
@@ -593,6 +600,24 @@
         <div class="btn-row">
           <a class="btn btn--primary" href="https://staydesk-hotel.netlify.app/" target="_blank" rel="noopener" data-es="Abrir la demo">Open the demo</a>
           <a class="btn btn--secondary" href="#roles" data-es="Ver los otros puestos">See the other jobs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- el fundador: su historia con sus palabras, firma y foto -->
+  <section class="section" id="founder" aria-labelledby="founder-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 founder__photo">
+          <img src="img/rafael-lunar.jpg" alt="Rafael Lunar, founder of StayDesk" data-es-attr='{"alt": "Rafael Lunar, fundador de StayDesk"}' width="640" height="640" loading="lazy">
+        </div>
+        <div class="span-7 start-6 stack-4 founder__text">
+          <p class="hero__kicker" data-es="Por qué creé StayDesk"><span class="dot" aria-hidden="true"></span>Why I built StayDesk</p>
+          <h2 id="founder-h" data-es="Si el equipo trabaja tranquilo, el huésped lo nota.">When the team works calmly, guests notice.</h2>
+          <p data-es="Llevo 10 años trabajando en hotelería en Florida. Creé StayDesk para que el día en un hotel sea más sencillo y más rápido, para el huésped y para el equipo.">I’ve worked in Florida hospitality for 10 years. I built StayDesk to make a hotel’s day simpler and faster, for the guest and for the team.</p>
+          <p data-es="El huésped quiere su habitación lista a tiempo y una respuesta rápida cuando pide algo. El equipo quiere saber qué hacer sin llamadas, papeles ni chats perdidos. StayDesk piensa en la comodidad de los dos: cada persona ve en su teléfono lo que le toca, en su idioma, y cada cambio le llega a todos al momento.">Guests want their room ready on time and a quick answer when they ask for something. Staff want to know what to do without phone calls, paper lists or lost chats. StayDesk is designed for the comfort of both: each person sees their own work on their phone, in their own language, and every change reaches everyone at once.</p>
+          <p class="founder__sign"><b>Rafael Lunar</b><span data-es="Fundador de StayDesk">Founder of StayDesk</span></p>
         </div>
       </div>
     </div>
