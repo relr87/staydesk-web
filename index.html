@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://staydeskhotel.com/">
 <meta property="og:image" content="https://staydeskhotel.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta name="theme-color" content="#ffffff">
@@ -141,6 +142,54 @@
   @media (max-width: 1023px) { .lang-switch--bar { display: inline-flex; margin-left: auto; margin-right: var(--s-3); flex: none; } .nav__bar > .nav__toggle { margin-left: 0; } }
   @media (max-width: 639px) { .lang-switch button { padding: 0 var(--s-3); min-width: 40px; } }
 </style>
+<style>
+  /* teléfono: marco para las pantallas reales de la app (563 x 1218) */
+  .phone { position: relative; aspect-ratio: 563 / 1218; border-radius: 26px; border: 7px solid #1f2b4d; background: #1f2b4d; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(31, 43, 77, .45); }
+  .phone img, .phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 19px; }
+  .training__video { width: 100%; }
+  .training__video video { object-fit: contain; background: #0c1a3a; }
+  .phone--lg { width: min(320px, 78vw); margin-inline: auto; }
+  /* hero: el teléfono de la housekeeper encima del tablero, sus 3 pantallas una tras otra */
+  .hero-phone { position: absolute; z-index: 2; right: var(--s-5); bottom: var(--s-5); width: clamp(112px, 24%, 190px); aspect-ratio: 563 / 1218; border-radius: 22px; border: 6px solid #1f2b4d; background: #1f2b4d; overflow: hidden; box-shadow: 0 24px 48px -16px rgba(31, 43, 77, .55); }
+  .hero-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; opacity: 0; animation: hero-phone 9s infinite; }
+  .hero-phone img:nth-child(2) { animation-delay: 3s; }
+  .hero-phone img:nth-child(3) { animation-delay: 6s; }
+  @keyframes hero-phone { 0% { opacity: 0; } 4% { opacity: 1; } 33% { opacity: 1; } 37% { opacity: 0; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .hero-phone img { animation: none; } .hero-phone img:first-child { opacity: 1; } }
+  @media (max-width: 639px) { .hero-phone { width: 104px; border-width: 4px; border-radius: 16px; right: var(--s-4); bottom: var(--s-4); } .hero-phone img { border-radius: 12px; } }
+  /* inglés y español, lado a lado */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-items: start; max-width: 560px; margin-inline: auto; width: 100%; }
+  .duo__item { margin: 0; display: grid; gap: var(--s-3); justify-items: center; }
+  .duo__item .phone { width: 100%; }
+  .duo__item figcaption { font: 500 var(--t-small)/1.2 var(--font-text); color: var(--muted); }
+  /* puestos */
+  .tabs--roles { flex-wrap: wrap; gap: var(--s-2); }
+  .tabs--roles .tab { border: 1px solid var(--line); border-radius: 999px; }
+  .role__list { margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .role__list li { position: relative; padding-left: 26px; }
+  .role__list li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--p-accent); border-bottom: 2px solid var(--p-accent); transform: rotate(-45deg); }
+  .role__try { margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border: 1px dashed var(--line); border-radius: var(--r-md); font-size: var(--t-small); }
+  .role__stage { display: grid; align-content: center; }
+  .demo-try { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
+  .demo-try p { max-width: 62ch; margin: 0; }
+  .btn[hidden], li[hidden] { display: none !important; }
+  @media (max-width: 1023px) { .role__stage { margin-top: var(--s-6); } .duo { margin-top: var(--s-6); } }
+  @media (max-width: 639px) { .phone--lg { width: min(260px, 70vw); } .duo { gap: var(--s-4); } }
+  /* celular: cada sección mide lo que su contenido, no una pantalla entera (quitaba huecos en blanco grandes),
+     y se esconden los adornos que repiten lo que ya dice el texto; la página pasa de ~11.800 px a mucho menos */
+  @media (max-width: 639px) {
+    :root { --padt: 72px; --padb: 32px; }
+    html body main > section.section:not(.hero), html body footer.closing { min-height: 0 !important; }
+    html body main > section.section.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-5); }
+    #one-app, #teams { display: none; }
+    #tools .card, #pilot .frame, #next .frame { display: none; }
+    #florida .panel { display: none; }
+    #demo .frame.fit-screen { height: auto; }
+    #demo video.frame__img { position: relative; aspect-ratio: 16 / 9; height: auto; }
+    .phone--lg { width: min(220px, 60vw); }
+    .tabs--roles .tab { padding-inline: var(--s-3); }
+  }
+</style>
 <link rel="stylesheet" href="assets/glass/glass.css">
 </head>
 <body>
@@ -156,7 +205,7 @@
     <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="24" height="24">StayDesk</a>
     <nav class="nav__links" aria-label="Main" data-es-attr='{"aria-label": "Principal"}'>
       <div class="nav__item"><a class="nav__link" href="#board" data-es="Producto">Product</a></div>
-      <div class="nav__item"><a class="nav__link" href="#teams" data-es="Equipos">Teams</a></div>
+      <div class="nav__item"><a class="nav__link" href="#roles" data-es="Equipos">Teams</a></div>
       <div class="nav__item"><a class="nav__link" href="#demo" data-es="Demo">Demo</a></div>
       <div class="nav__item"><a class="nav__link" href="#pilot" data-es="Precio">Pricing</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq" data-es="Preguntas">Questions</a></div>
@@ -196,6 +245,12 @@
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live" data-es="Recepción">Front desk</span><span>9:57 AM</span></div>
           <div class="ly-float__title" data-es="Habitación 214, lista para vender">Room 214, ready to sell</div>
+        </div>
+        <!-- la app funcionando: el teléfono de la housekeeper pasa por sus 3 pantallas reales (lista, limpiando, lista para inspección) -->
+        <div class="hero-phone" role="img" aria-label="A housekeeper’s phone: she starts a room, finishes it, and it goes to inspection" data-es-attr='{"aria-label": "El teléfono de una housekeeper: empieza una habitación, la termina y pasa a inspección"}'>
+          <img src="img/app/hk-en-1.jpg" data-es-attr='{"src": "img/app/hk-es-1.jpg"}' alt="" width="563" height="1218">
+          <img src="img/app/hk-en-2.jpg" data-es-attr='{"src": "img/app/hk-es-2.jpg"}' alt="" width="563" height="1218">
+          <img src="img/app/hk-en-3.jpg" data-es-attr='{"src": "img/app/hk-es-3.jpg"}' alt="" width="563" height="1218">
         </div>
       </div>
     </div></div>
@@ -330,11 +385,98 @@
     </div>
   </section>
 
+  <!-- cada puesto: lo que hace en la app, su pantalla real y su cuenta de la demo para probarla sin pedir nada -->
+  <section class="section" id="roles" aria-labelledby="roles-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <div class="section-head"><h2 id="roles-h" data-es="Una app para cada puesto del hotel.">One app for every job in the hotel.</h2></div>
+          <p data-es="Elija un puesto para ver su pantalla real. Luego ábrala en la demo con su ID y PIN: no hay que registrarse.">Pick a job to see its real screen. Then open it in the demo with its ID and PIN: no sign-up needed.</p>
+          <div class="tabs tabs--roles" role="tablist" aria-label="Jobs" data-es-attr='{"aria-label": "Puestos"}'>
+            <button class="tab" role="tab" id="r-t-1" aria-selected="true" aria-controls="r-tab-1 r-shot-1" data-es="Housekeeper">Housekeeper</button>
+            <button class="tab" role="tab" id="r-t-2" aria-selected="false" aria-controls="r-tab-2 r-shot-2" tabindex="-1" data-es="Supervisora de housekeeping">Housekeeping supervisor</button>
+            <button class="tab" role="tab" id="r-t-3" aria-selected="false" aria-controls="r-tab-3 r-shot-3" tabindex="-1" data-es="Recepción">Front desk</button>
+            <button class="tab" role="tab" id="r-t-4" aria-selected="false" aria-controls="r-tab-4 r-shot-4" tabindex="-1" data-es="Ingeniería">Engineering</button>
+            <button class="tab" role="tab" id="r-t-5" aria-selected="false" aria-controls="r-tab-5 r-shot-5" tabindex="-1" data-es="Houseman">Houseman</button>
+            <button class="tab" role="tab" id="r-t-6" aria-selected="false" aria-controls="r-tab-6 r-shot-6" tabindex="-1" data-es="Runner">Runner</button>
+            <button class="tab" role="tab" id="r-t-7" aria-selected="false" aria-controls="r-tab-7 r-shot-7" tabindex="-1" data-es="Gerencia">Management</button>
+          </div>
+          <div role="tabpanel" id="r-tab-1" aria-labelledby="r-t-1">
+            <ul class="role__list"><li data-es="Ve sus habitaciones en orden, con el tiempo de cada una.">Sees her rooms in order, with the time each one takes.</li><li data-es="Empezar y Terminar con un toque: la supervisora se entera al momento.">Start and Finish with one tap: the supervisor knows right away.</li><li data-es="Reporta daños y objetos perdidos desde la habitación.">Reports damage and lost items from the room.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>hk01</b> · PIN <b>2222</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-2" aria-labelledby="r-t-2" hidden>
+            <ul class="role__list"><li data-es="Inspecciona cada habitación y la aprueba o la rechaza.">Inspects each room and approves or rejects it.</li><li data-es="Reparte las habitaciones del día con «Sugerir reparto».">Splits the day’s rooms with “Suggest split”.</li><li data-es="Ve toda la lista de limpieza en una pantalla.">Sees the whole cleaning list on one screen.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>hks01</b> · PIN <b>7002</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-3" aria-labelledby="r-t-3" hidden>
+            <ul class="role__list"><li data-es="Recibe un aviso cuando una habitación queda lista.">Gets a notice when a room is ready.</li><li data-es="Hace el check-in de las llegadas paso a paso.">Checks arrivals in step by step.</li><li data-es="Envía los pedidos de los huéspedes al runner.">Sends guest requests to the runner.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>fd01</b> · PIN <b>1111</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-4" aria-labelledby="r-t-4" hidden>
+            <ul class="role__list"><li data-es="Cada orden llega con la habitación y el problema.">Each work order arrives with the room and the problem.</li><li data-es="Empezar y Resolver con un toque.">Start and Resolve with one tap.</li><li data-es="Registra cualquier otro problema que vea en el camino.">Logs any other problem found on the way.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>ce01</b> · PIN <b>3333</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-5" aria-labelledby="r-t-5" hidden>
+            <ul class="role__list"><li data-es="Los pedidos le llegan solos al teléfono.">Requests reach his phone on their own.</li><li data-es="«En camino» y «Entregado» con un toque.">“On the way” and “Delivered” with one tap.</li><li data-es="El resumen de su día en una pantalla.">A summary of his day on one screen.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>hm01</b> · PIN <b>4444</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-6" aria-labelledby="r-t-6" hidden>
+            <ul class="role__list"><li data-es="Las llamadas de los huéspedes le llegan solas.">Guest calls reach his phone on their own.</li><li data-es="«En camino» y «Entregado» con un toque.">“On the way” and “Delivered” with one tap.</li><li data-es="Ve el chat con los huéspedes.">Sees the guest chat.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>rn01</b> · PIN <b>5555</b></p>
+          </div>
+          <div role="tabpanel" id="r-tab-7" aria-labelledby="r-t-7" hidden>
+            <ul class="role__list"><li data-es="Todo el hotel de un vistazo.">The whole hotel at a glance.</li><li data-es="Avisos a tiempo, antes de que un problema crezca.">Notices in time, before a problem grows.</li><li data-es="Planea los próximos días y el personal que necesita.">Plans the next days and the staff needed.</li></ul>
+            <p class="role__try"><span data-es="Pruébelo:">Try it:</span> ID <b>gm01</b> · PIN <b>9001</b></p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://staydesk-hotel.netlify.app/" target="_blank" rel="noopener" data-es="Abrir la demo">Open the demo</a>
+            <a class="btn btn--secondary" href="#pilot" data-es="Empezar el piloto gratis">Start a free pilot</a>
+          </div>
+        </div>
+        <div class="span-6 start-7 role__stage">
+          <div class="phone phone--lg">
+            <img class="role__shot" id="r-shot-1" src="img/app/hk-en-1.jpg" data-es-attr='{"src": "img/app/hk-es-1.jpg", "alt": "Pantalla de StayDesk para Housekeeper"}' alt="StayDesk screen for Housekeeper" width="563" height="1218" loading="lazy">
+            <img class="role__shot" id="r-shot-2" src="img/app/hks-en.jpg" data-es-attr='{"src": "img/app/hks-es.jpg", "alt": "Pantalla de StayDesk para Supervisora de housekeeping"}' alt="StayDesk screen for Housekeeping supervisor" width="563" height="1218" loading="lazy" hidden>
+            <img class="role__shot" id="r-shot-3" src="img/app/fd-en.jpg" data-es-attr='{"src": "img/app/fd-es.jpg", "alt": "Pantalla de StayDesk para Recepción"}' alt="StayDesk screen for Front desk" width="563" height="1218" loading="lazy" hidden>
+            <img class="role__shot" id="r-shot-4" src="img/app/eng-en.jpg" data-es-attr='{"src": "img/app/eng-es.jpg", "alt": "Pantalla de StayDesk para Ingeniería"}' alt="StayDesk screen for Engineering" width="563" height="1218" loading="lazy" hidden>
+            <img class="role__shot" id="r-shot-5" src="img/app/hm-en.jpg" data-es-attr='{"src": "img/app/hm-es.jpg", "alt": "Pantalla de StayDesk para Houseman"}' alt="StayDesk screen for Houseman" width="563" height="1218" loading="lazy" hidden>
+            <img class="role__shot" id="r-shot-6" src="img/app/rn-en.jpg" data-es-attr='{"src": "img/app/rn-es.jpg", "alt": "Pantalla de StayDesk para Runner"}' alt="StayDesk screen for Runner" width="563" height="1218" loading="lazy" hidden>
+            <img class="role__shot" id="r-shot-7" src="img/app/sup-en.jpg" data-es-attr='{"src": "img/app/sup-es.jpg", "alt": "Pantalla de StayDesk para Gerencia"}' alt="StayDesk screen for Management" width="563" height="1218" loading="lazy" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- capacitación: el video real de housekeeper, en el idioma de la página -->
+  <section class="section" id="training" aria-labelledby="training-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-4">
+          <div class="section-head"><h2 id="training-h" data-es="La capacitación viene incluida.">Training comes included.</h2></div>
+          <p data-es="Cada puesto tiene su video corto, en inglés y en español, con la pantalla real de la app paso a paso. Un empleado nuevo aprende en minutos, y lo puede volver a ver cuando quiera.">Every job has its own short video, in English and Spanish, with the app’s real screen step by step. A new hire learns in minutes and can watch it again any time.</p>
+          <ul class="rows">
+            <li><span class="rows__name" data-es="Videos">Videos</span><span class="rows__value" data-es="7 puestos, 14 videos">7 jobs, 14 videos</span></li>
+            <li><span class="rows__name" data-es="Idiomas">Languages</span><span class="rows__value" data-es="Inglés y español">English and Spanish</span></li>
+            <li><span class="rows__name" data-es="Duración">Length</span><span class="rows__value" data-es="Menos de 2 minutos cada uno">Under 2 minutes each</span></li>
+          </ul>
+          <p class="muted" data-es="Aquí está el de housekeeper. Los demás se entregan con el piloto.">Here is the housekeeper one. The rest come with the pilot.</p>
+        </div>
+        <div class="span-6 start-7 role__stage">
+          <figure class="frame frame--photo training__video" style="--ratio: 56.25%">
+            <video class="frame__img" controls playsinline preload="none" src="media/capacitacion-housekeeper-en.mp4" poster="img/app/capacitacion-en-poster.jpg" data-es-attr='{"src": "media/capacitacion-housekeeper-es.mp4", "poster": "img/app/capacitacion-es-poster.jpg", "aria-label": "Video de capacitación de housekeeper"}' aria-label="Housekeeper training video"></video>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section g2" id="florida" aria-labelledby="florida-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="florida-h" data-es="Hecho para hoteles de Florida.">Made for Florida hotels. <span class="muted" data-es="Lo que los sistemas nacionales no traen.">The details national systems skip.</span></h2>
+          <h2 id="florida-h" data-es="Hecho para hoteles de Florida. ">Made for Florida hotels. <span class="muted" data-es="Lo que los sistemas nacionales no traen.">The details national systems skip.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
@@ -420,21 +562,39 @@
     </div>
   </section>
 
-  <section class="section statement" id="languages" data-moment="liquid-type" aria-labelledby="languages-h">
+  <!-- inglés y español: la misma pantalla de la app, lado a lado (reemplaza "Say it in Spanish", que repetía la orden por voz de #next) -->
+  <section class="section" id="languages" aria-labelledby="languages-h">
     <div class="wrap">
-      <h2 class="mo-lt__type" id="languages-h" data-es="Dígalo en español">Say it in Spanish</h2>
-      <p class="mo-lt__sub" data-es="Una housekeeper habla en su idioma. StayDesk escribe la tarea, la traduce y la envía al equipo correcto. En desarrollo.">A housekeeper speaks in her own language. StayDesk writes the task, translates it and sends it to the right team. In development.</p>
+      <div class="grid fill">
+        <div class="span-5 stack-4">
+          <div class="section-head"><h2 id="languages-h" data-es="La misma app, en el idioma de cada persona.">The same app, in each person’s language.</h2></div>
+          <p data-es="Nora trabaja en español y su supervisora en inglés. Las dos usan las mismas pantallas y los mismos botones, cada una en su idioma, y los cambios de una le llegan a la otra al momento. Nadie tiene que traducir.">Nora works in Spanish and her supervisor in English. Both use the same screens and the same buttons, each in her own language, and each change reaches the other at once. Nobody has to translate.</p>
+          <p class="muted" data-es="Cada persona elige su idioma en la app y lo cambia cuando quiera.">Each person picks a language in the app and can change it any time.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#pilot" data-es="Empezar el piloto gratis">Start a free pilot</a></div>
+        </div>
+        <div class="span-6 start-7 duo">
+          <figure class="duo__item"><div class="phone"><img src="img/app/hk-en-1.jpg" alt="StayDesk in English: Nora’s rooms with Start and Finish buttons" data-es-attr='{"alt": "StayDesk en inglés: las habitaciones de Nora con los botones Start y Finish"}' width="563" height="1218" loading="lazy"></div><figcaption>English</figcaption></figure>
+          <figure class="duo__item"><div class="phone"><img src="img/app/hk-es-1.jpg" alt="StayDesk in Spanish: the same screen with Empezar and Terminar buttons" data-es-attr='{"alt": "StayDesk en español: la misma pantalla con los botones Empezar y Terminar"}' width="563" height="1218" loading="lazy"></div><figcaption>Español</figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section ground-inverse" id="demo" aria-labelledby="demo-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="demo-h" data-es="StayDesk en menos de 2 minutos.">StayDesk in under 2 minutes. <span class="muted" data-es="De la mañana caótica a una sola app.">From the morning rush to one app.</span></h2></div>
+      <div class="section-head"><h2 id="demo-h" data-es="StayDesk en menos de 2 minutos. ">StayDesk in under 2 minutes. <span class="muted" data-es="De la mañana caótica a una sola app.">From the morning rush to one app.</span></h2></div>
       <figure class="frame frame--photo fit-screen" style="--ratio: 56.25%">
         <video class="frame__img" controls playsinline preload="none" poster="media/staydesk-presentation-poster.jpg" aria-label="StayDesk in under 2 minutes" data-es-attr='{"aria-label": "StayDesk en menos de 2 minutos"}'>
           <source src="media/staydesk-presentation-en.mp4" type="video/mp4">
         </video>
       </figure>
+      <div class="demo-try">
+        <p><b data-es="¿Prefiere probarla usted mismo?">Rather try it yourself?</b> <span data-es="Abra la demo y entre como housekeeper con el ID hk01 y el PIN 2222. Sin registrarse.">Open the demo and sign in as a housekeeper with ID hk01 and PIN 2222. No sign-up.</span></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://staydesk-hotel.netlify.app/" target="_blank" rel="noopener" data-es="Abrir la demo">Open the demo</a>
+          <a class="btn btn--secondary" href="#roles" data-es="Ver los otros puestos">See the other jobs</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -449,9 +609,15 @@
             <li><span class="rows__name" data-es="Precio del piloto">Pilot price</span><span class="rows__value" data-es="Gratis">Free</span></li>
             <li><span class="rows__name" data-es="Después del piloto">After the pilot</span><span class="rows__value" data-es="$6 por habitación al mes">$6 per room a month</span></li>
             <li><span class="rows__name" data-es="Costo de instalación">Setup fee</span><span class="rows__value" data-es="Ninguno">None</span></li>
+            <li><span class="rows__name" data-es="Capacitación">Training</span><span class="rows__value" data-es="Incluida, en el hotel y en video">Included, on site and on video</span></li>
           </ul>
-          <p class="t-small muted" data-es="Si no le sirve, lo deja.">If it doesn’t work for you, you stop.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href="mailto:info@staydeskhotel.com?subject=StayDesk%20pilot" data-es="Escribir al fundador">Email the founder</a></div>
+          <p class="t-small muted" data-es="El precio está a la vista: sin llamadas de ventas. Si no le sirve, lo deja.">The price is right here: no sales call. If it doesn’t work for you, you stop.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="mailto:info@staydeskhotel.com?subject=StayDesk%20free%20pilot" data-es="Empezar el piloto gratis">Start a free pilot</a>
+            <a class="btn btn--secondary" data-wa hidden href="#" data-es="Escribir por WhatsApp">Message on WhatsApp</a>
+            <a class="btn btn--secondary" data-tel hidden href="#" data-es="Llamar">Call</a>
+            <a class="btn btn--secondary" data-mail href="mailto:info@staydeskhotel.com?subject=StayDesk%20pilot" data-es="Escribir al fundador">Email the founder</a>
+          </div>
         </div>
         <div class="frame frame--lit span-6 start-7">
           <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:48px;--ay-sm:24px">
@@ -534,9 +700,9 @@
           <p class="footer__lede" data-es="Operaciones para hoteles independientes y select-service en Florida.">Hotel operations for independent and select-service hotels in Florida.</p>
         </div>
         <div class="span-2 footer__col"><h3 data-es="Producto">Product</h3><ul><li><a href="#board" data-es="Tablero">Room board</a></li><li><a href="#florida" data-es="Florida">Florida</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-es="Equipos">Teams</h3><ul><li><a href="#teams" data-es="Pantallas">Screens</a></li><li><a href="#next" data-es="En desarrollo">In development</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-es="Equipos">Teams</h3><ul><li><a href="#roles" data-es="Puestos">Jobs</a></li><li><a href="#training" data-es="Capacitación">Training</a></li><li><a href="#next" data-es="En desarrollo">In development</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-es="Precio">Pricing</h3><ul><li><a href="#pilot" data-es="Piloto">Pilot</a></li><li><a href="#faq" data-es="Preguntas">Questions</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-es="Contacto">Contact</h3><ul><li><a href="mailto:info@staydeskhotel.com" data-es="Correo">Email</a></li><li><a href="#demo" data-es="Ver la demo">Watch the demo</a></li><li><a href="https://app.staydeskhotel.com" data-es="Entrar a la app (personal)">Staff sign-in</a></li><li><a href="delete-account.html" data-es="Borrar cuenta">Delete account</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-es="Contacto">Contact</h3><ul><li><a href="mailto:info@staydeskhotel.com" data-es="Correo">Email</a></li><li data-wa-li hidden><a data-wa href="#">WhatsApp</a></li><li><a href="#demo" data-es="Ver la demo">Watch the demo</a></li><li><a href="https://staydesk-hotel.netlify.app/" target="_blank" rel="noopener" data-es="Probar la demo">Try the demo</a></li><li><a href="https://app.staydeskhotel.com" data-es="Entrar a la app (personal)">Staff sign-in</a></li><li><a href="delete-account.html" data-es="Borrar cuenta">Delete account</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 StayDesk &nbsp; <a href="privacy.html#en" data-es="Privacidad" data-es-attr='{"href": "privacy.html#es"}'>Privacy</a></span>
@@ -555,6 +721,19 @@
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/glass/glass.js"></script>
+<script>
+/* contacto: poner aquí el número con código de país, solo dígitos (ej. 14075551234). Vacío = los botones no se muestran */
+(function () {
+  var PHONE = '';
+  if (!PHONE) return;
+  var es = (function () { try { return localStorage.getItem('sd-lang') === 'es'; } catch (e) { return false; } })();
+  var msg = es ? 'Hola, me interesa el piloto gratis de StayDesk para mi hotel.' : 'Hi, I am interested in the StayDesk free pilot for my hotel.';
+  document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+  document.querySelectorAll('[data-wa-li]').forEach(function (li) { li.hidden = false; });
+  document.querySelectorAll('[data-tel]').forEach(function (a) { a.href = 'tel:+' + PHONE; a.hidden = false; });
+  document.querySelectorAll('[data-mail]').forEach(function (a) { a.hidden = true; });
+})();
+</script>
 <script>
 /* EN / ES: every element with data-es swaps its text; the choice is kept per visitor */
 (function () {
